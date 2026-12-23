@@ -12,7 +12,7 @@ for what was shipped. This file explains *what changed* between those tags.
 
 Nothing staged beyond the released set. New skills land as `Minor`.
 
-## [0.1.0] - 2025-12-23
+## [0.1.0] - 2026-12-23
 
 First release: two skills, their scripts, and the tooling that keeps them valid.
 
