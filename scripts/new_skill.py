@@ -50,11 +50,7 @@ know *your* sequence of steps, your gotchas, or your definition of finished.
 ## Workflow
 
 ### 1. First step
-
-```bash
-python3 scripts/{name}.py --help
-```
-
+{first_step}
 Explain *why* this step exists, not just what to type. Steps that can fail should
 say what the failure looks like and what to do about it.
 
@@ -65,7 +61,20 @@ say what the failure looks like and what to do about it.
 | Symptom | Cause | Do this |
 |---|---|---|
 | TODO | TODO | TODO |
+{reference_section}'''
 
+# Both blocks below are inserted only when the matching flag actually creates the
+# file. A scaffold that links a script or reference it did not write fails
+# validation, which is the first thing a new user does.
+FIRST_STEP_TMPL = '''
+```bash
+python3 scripts/%s.py --help
+```
+'''
+
+# Only appended when --references actually creates the file: a SKILL.md that
+# links a reference which does not exist fails validation.
+REFERENCE_SECTION = '''
 ## Reference files
 
 - [references/details.md](references/details.md) — the long material, loaded only
@@ -162,7 +171,9 @@ def main(argv: list[str]) -> int:
     (skill / "SKILL.md").write_text(
         SKILL_TEMPLATE.format(name=name, title=title, description=args.description,
                              compatibility=args.compatibility[:500], category=args.category,
-                             triggers=args.triggers),
+                             triggers=args.triggers,
+                             first_step=FIRST_STEP_TMPL % name if args.scripts else "",
+                             reference_section=REFERENCE_SECTION if args.references else ""),
         encoding="utf-8")
     created = ["SKILL.md"]
 

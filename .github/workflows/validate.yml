@@ -119,6 +119,12 @@ jobs:
       - name: Scaffolder produces a skill that validates
         run: |
           set -euo pipefail
-          tmp=$(mktemp -d)
-          python3 scripts/new_skill.py ci-smoke --dir "$tmp" --scripts
-          python3 scripts/validate_skills.py "$tmp" --only ci-smoke
+          # Every flag combination, including the bare one. A scaffold must be
+          # valid as generated: linking a script or reference it did not write is
+          # the first thing a new user hits when they run validate.
+          for opts in "" "--scripts" "--references" "--assets" "--scripts --references --assets"; do
+            tmp=$(mktemp -d)
+            python3 scripts/new_skill.py ci-smoke --dir "$tmp" $opts
+            python3 scripts/validate_skills.py "$tmp" --only ci-smoke --strict
+            echo "ok: new_skill.py ${opts:-<no flags>}"
+          done

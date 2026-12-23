@@ -10,7 +10,7 @@
 skills:
   - name: repo-demo-capture
     path: skills/repo-demo-capture
-    version: 0.1.0
+    version: 0.1.1
     description: "Captures a product's real UI as README-ready media: crisp screenshots plus a scripted demo reel exported as WebM and an animated GIF small enough for GitHub. Drives Playwright through a declarative step file, then shrinks the GIF with an ffmpeg palette ladder until it fits a byte budget. Use when a README needs a demo GIF, hero or animated screenshot, product tour or screencast, or when the only demo is a stale PNG or \"screenshot coming soon\"."
     tier: recommended
     platforms:
@@ -30,7 +30,7 @@ skills:
       - "demo reel"
   - name: repo-launch-kit
     path: skills/repo-launch-kit
-    version: 0.1.0
+    version: 0.1.1
     description: "Brings a repository's public surface up to the standard of a well-known self-hosted project: README hero with one honest claim, checked badges, a sourced comparison table, FUNDING.yml, issue/PR templates, SECURITY/SUPPORT/CONTRIBUTING/CODE_OF_CONDUCT, social preview, curated-list eligibility. Use when preparing a repo to launch, open-source or release; before a Hacker News post; when a README is a feature dump, has badge spam, fake \"coming soon\" sections or missing community files."
     tier: recommended
     platforms:

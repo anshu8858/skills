@@ -10,7 +10,21 @@ for what was shipped. This file explains *what changed* between those tags.
 
 ## [Unreleased]
 
-Nothing staged beyond the released set. New skills land as `Minor`.
+Nothing staged beyond the released set. A new skill lands as `Minor`, a breaking
+change to a script's interface as `Major`; `SKILL_INDEX.yml` carries this file's
+version for every skill, so it is rewritten by `npm run index` on each bump.
+
+## [0.1.1] - 2026-12-23
+
+### Fixed
+
+- `scripts/new_skill.py` generated a `SKILL.md` that failed validation. The
+  template always mentioned `references/details.md` and `scripts/<name>.py`, but
+  only created them when `--references` / `--scripts` were passed, so the default
+  scaffold reported a `broken-reference` error and the docs-told-you-to run
+  `validate` immediately failed. Both blocks are now inserted only when the
+  matching flag creates the file. CI exercises every flag combination, including
+  the bare one.
 
 ## [0.1.0] - 2026-12-23
 
@@ -52,5 +66,6 @@ First release: two skills, their scripts, and the tooling that keeps them valid.
 - `docs/publishing.md` marks the two claims it could not verify (Cursor's own
   skill docs, Bun provenance support) instead of asserting them.
 
-[unreleased]: https://github.com/anshu8858/skills/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/anshu8858/skills/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/anshu8858/skills/releases/tag/v0.1.1
 [0.1.0]: https://github.com/anshu8858/skills/releases/tag/v0.1.0
