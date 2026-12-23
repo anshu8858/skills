@@ -1,0 +1,53 @@
+# Skills shipped in this package, under the skills-npm layout convention
+# (https://github.com/antfu/skills-npm). Everything in skills/ is discovered
+# automatically, so this index is metadata on top, not a registry: a wrong entry
+# here must never be the reason a skill goes missing. Regenerate with:
+#   node bin/cli.mjs index --write
+#
+# Git tags follow ${name}/v${version}; `tier` records how strongly an agent should
+# prefer this skill over ad-hoc work, and is not read by any installer today.
+
+skills:
+  - name: repo-demo-capture
+    path: skills/repo-demo-capture
+    version: 0.1.0
+    description: "Captures a product's real UI as README-ready media: crisp screenshots plus a scripted demo reel exported as WebM and an animated GIF small enough for GitHub. Drives Playwright through a declarative step file, then shrinks the GIF with an ffmpeg palette ladder until it fits a byte budget. Use when a README needs a demo GIF, hero or animated screenshot, product tour or screencast, or when the only demo is a stale PNG or \"screenshot coming soon\"."
+    tier: recommended
+    platforms:
+      - claude-code
+      - copilot
+      - codex
+      - cursor
+      - opencode
+    keywords:
+      - "readme gif"
+      - "demo gif"
+      - "animated screenshot"
+      - screencast
+      - "product tour"
+      - "record video"
+      - "capture screenshots"
+      - "demo reel"
+  - name: repo-launch-kit
+    path: skills/repo-launch-kit
+    version: 0.1.0
+    description: "Brings a repository's public surface up to the standard of a well-known self-hosted project: README hero with one honest claim, checked badges, a sourced comparison table, FUNDING.yml, issue/PR templates, SECURITY/SUPPORT/CONTRIBUTING/CODE_OF_CONDUCT, social preview, curated-list eligibility. Use when preparing a repo to launch, open-source or release; before a Hacker News post; when a README is a feature dump, has badge spam, fake \"coming soon\" sections or missing community files."
+    tier: recommended
+    platforms:
+      - claude-code
+      - copilot
+      - codex
+      - cursor
+      - opencode
+    keywords:
+      - readme
+      - "launch kit"
+      - "open source checklist"
+      - badges
+      - "funding yml"
+      - "issue templates"
+      - contributing
+      - awesome-selfhosted
+      - "community health"
+      - "comparison table"
+      - "awesome list"

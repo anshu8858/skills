@@ -1,0 +1,21 @@
+# Two ecosystems, both real: npm for the package metadata and the `skills` CLI
+# consumers, GitHub Actions for the workflow pins. No lockfile is committed, so
+# there is nothing for a dependency PR to update here beyond Actions versions -
+# which is exactly the drift that silently breaks CI.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"

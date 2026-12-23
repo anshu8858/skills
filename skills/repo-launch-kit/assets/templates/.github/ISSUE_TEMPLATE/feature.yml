@@ -1,0 +1,45 @@
+name: Feature request
+description: A capability that is missing, with the problem it solves.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first. A feature is a solution, and knowing the
+        problem often yields a smaller one that ships sooner.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: What can you not do today, and what do you do instead?
+      placeholder: Today I export to CSV and edit in a spreadsheet because ...
+    validations:
+      required: true
+      min_length: 30
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to happen?
+      description: The smallest version that solves the problem.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Including "none", and any workaround you are using now.
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Would you implement it?
+      options:
+        - Yes, and I have started
+        - Yes, with guidance
+        - No, but I would test a prototype
+        - No
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched open and closed issues for this
+          required: true

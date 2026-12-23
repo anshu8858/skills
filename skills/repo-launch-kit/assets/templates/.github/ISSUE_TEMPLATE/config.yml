@@ -1,0 +1,14 @@
+# Two decisions happen here:
+#   blank_issues_enabled: false  when the forms below cover everything, so
+#                                nobody files a blank "help" issue with no logs.
+#                                Leave true if you want free-form issues too.
+#   contact_links:               where questions and vulnerability reports go
+#                                instead of the issue tracker.
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question / get help
+    url: https://github.com/OWNER/REPO/discussions/categories/q-a
+    about: Installation and usage questions get answered faster in Discussions.
+  - name: Report a security vulnerability
+    url: https://github.com/OWNER/REPO/security/advisories/new
+    about: Private report. Never open a public issue for anything that leaks credentials or data.

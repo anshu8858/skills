@@ -1,0 +1,82 @@
+{
+  "baseUrl": "http://127.0.0.1:8081",
+  "viewport": { "width": 1440, "height": 900 },
+  "deviceScaleFactor": 2,
+  "colorScheme": "dark",
+  "locale": "en-US",
+  "timezoneId": "UTC",
+  "timeout": 15000,
+  "video": { "out": "demo-raw.webm", "width": 1440, "height": 900 },
+  "steps": [
+    {
+      "comment": "1. Identity. One screen, one idea. Everything below is seeded from a committed fixture, so the same file always produces the same pixels."
+    },
+    {
+      "name": "login",
+      "goto": "/login",
+      "settle": 400,
+      "fill": { "input[name='email']": "demo@example.com", "input[name='password']": "demo-password" },
+      "click": "button[type='submit']",
+      "waitForUrl": "**/dashboard",
+      "expectSelector": "[data-testid='dashboard']"
+    },
+    {
+      "name": "dashboard",
+      "waitForSelector": "[data-testid='metric-cards']",
+      "settle": 700,
+      "screenshot": "01-dashboard",
+      "caption": "Everything about one host on one screen."
+    },
+    {
+      "comment": "2. Annotate the single thing the reader must notice. One annotation per frame, max."
+    },
+    {
+      "name": "jobs",
+      "click": "a[href='/jobs']",
+      "waitForSelector": "[data-testid='job-table']",
+      "settle": 500,
+      "scrollIntoView": "[data-testid='job-table']",
+      "annotate": [
+        {
+          "selector": "[data-testid='job-table']",
+          "text": "Scheduled with cron syntax, not a DSL you have to learn",
+          "position": "bottom"
+        }
+      ],
+      "screenshot": "02-jobs"
+    },
+    {
+      "comment": "3. The money shot. Do the real thing, and assert it actually happened before recording the result."
+    },
+    {
+      "name": "create-job",
+      "click": "[data-testid='new-job']",
+      "waitForSelector": "[data-testid='job-form']",
+      "fill": {
+        "input[name='name']": "nightly-backup",
+        "input[name='schedule']": "0 3 * * *"
+      },
+      "screenshot": "03-job-form",
+      "press": "Enter",
+      "expectText": { "selector": "[data-testid='toast']", "text": "Job created" },
+      "settle": 600,
+      "screenshot": "04-job-created"
+    },
+    {
+      "comment": "Repeat a short loop to fill a table so the frame does not look empty. Never fake data by hand-editing the DOM."
+    },
+    {
+      "name": "fill-table",
+      "repeat": 4,
+      "evaluate": "document.querySelector('[data-testid=seed]')?.click()",
+      "settle": 250
+    },
+    {
+      "name": "final",
+      "viewport": { "width": 1280, "height": 800 },
+      "scrollTo": "top",
+      "settle": 500,
+      "screenshot": "05-final"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# These are supported funding model platforms.
+#
+# GitHub renders a Sponsor button from the FIRST live entry. Delete every line
+# you will not actually use: a sponsor link that goes nowhere costs more trust
+# than having no funding file at all.
+#   github:            <github-username>          # must be a GitHub Sponsors profile
+#   patreon:           <patreon-username>
+#   open_collective:   <slug>                     # https://opencollective.com/<slug>
+#   ko_fi:             <ko-fi-handle>
+#   tidelift:          <product>                  # commercial support via Tidelift
+#   community_bridge:  <project>                  # GitHub Community Bridge (retired 2024: do not add)
+#   liberapay:         <liberapay-user>
+#   issuehunt:         <issuehunt-project>
+#   otechie:           <otechie-project>
+#   lfx_crowdfunding:  <lfx-crowdfunding-project> # Linux Foundation Fund Open Source
+#   polar:             <polar-project>
+#   buy_me_a_coffee:   <buy-me-a-coffee-handle>
+#   thanks_dev:        <thanks-dev-project>
+#   custom:            https://example.com/donate # any URL, or a list of them
+custom: []

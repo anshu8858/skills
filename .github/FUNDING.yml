@@ -1,0 +1,12 @@
+# Funding for these skills. Nothing is sponsored, and no sponsor influences what
+# they recommend: parts of repo-launch-kit exist to tell you to delete things.
+#
+# Keys GitHub actually honours: github, patreon, open_collective, ko_fi, tidelift,
+# liberapay, issuehunt, otechie, lfx_crowdfunding, polar, buy_me_a_coffee,
+# thanks_dev, custom. `community_bridge` was retired in 2024 and is now ignored.
+# An unrecognised key parses fine and silently does nothing, which is why the
+# list is written down here instead of left to memory.
+
+github: anshu8858
+custom:
+  - https://github.com/sponsors/anshu8858

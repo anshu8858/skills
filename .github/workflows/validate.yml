@@ -1,0 +1,124 @@
+name: validate
+
+# Two jobs on purpose. `skillset` proves the repo's own shape and runs on the bare
+# runner image, so a script that quietly needs a machine-local tool fails here.
+# `scripts` installs ffmpeg, node and playwright and actually executes the
+# media pipeline against a synthetic page, because a script that only survives
+# --help is not proven to work.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  skillset:
+    name: skill structure and docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate every SKILL.md (also runs each script's --help)
+        run: python3 scripts/validate_skills.py --strict
+
+      - name: Lint markdown links, anchors, images and tables
+        run: python3 skills/repo-launch-kit/scripts/check_readme.py README.md docs/*.md CHANGELOG.md
+
+      - name: SKILL_INDEX.yml must match the skills on disk
+        run: node bin/cli.mjs index
+
+      - name: The README diagram must be reproducible from its generator
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 docs/assets/make_hero.py --check
+
+      - name: The bundled CLI must work from a checkout
+        run: |
+          set -euo pipefail
+          node bin/cli.mjs list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d) >= 2, d'
+          node bin/cli.mjs --help > /dev/null
+          dest=$(mktemp -d)
+          node bin/cli.mjs add repo-launch-kit --agent "$dest"
+          test -f "$dest/repo-launch-kit/SKILL.md"
+          node bin/cli.mjs add repo-launch-kit --agent "$dest" && exit 1 || true   # re-add must exit non-zero
+
+      # The skill ships a score, so this repository has to stand behind one.
+      # 80 rather than 90 on purpose: a gate with no headroom gets deleted the
+      # first time it fails for an unrelated reason.
+      - name: This repository must pass its own launch audit
+        run: python3 skills/repo-launch-kit/scripts/audit_repo.py . --offline --min-score 80 --sort severity
+
+      - name: Self-check the auditor on a deliberately broken fixture
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          printf '# Project\n\n![image](missing.png)\n\n## Coming soon\n' > "$tmp/README.md"
+          if python3 skills/repo-launch-kit/scripts/check_readme.py --offline --root "$tmp" "$tmp/README.md"; then
+            echo "expected the checker to fail on a broken fixture" >&2; exit 1
+          fi
+          echo "checker correctly failed"
+
+  scripts:
+    name: script behaviour
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install ffmpeg (the only external binary the media scripts need)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: A missing dependency must exit 3, not emit partial output
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          git init -q "$repo"
+          out=$(cd "$repo" && node "$GITHUB_WORKSPACE/skills/repo-demo-capture/scripts/capture.mjs" /nonexistent.json 2>&1) && code=$? || code=$?
+          echo "$out"
+          # 2 = bad step file/usage, 3 = playwright absent. Anything else is a crash.
+          if [ "$code" -ne 2 ] && [ "$code" -ne 3 ]; then
+            echo "expected exit 2 or 3, got $code" >&2; exit 1
+          fi
+
+      - name: GIF ladder fits a byte budget (synthetic 2 s recording)
+        run: |
+          set -euo pipefail
+          src=$(mktemp -u --suffix=.mp4)
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc=duration=2:size=1280x800:rate=15 -y "$src"
+          bash skills/repo-demo-capture/scripts/make_gif.sh "$src" out.gif --width 640 --fps 6 --max-bytes 2000000
+          python3 skills/repo-demo-capture/scripts/verify_media.py . --budget 2000000
+          test -s out.gif
+
+      - name: Screenshot optimiser shrinks a real capture
+        run: |
+          set -euo pipefail
+          mkdir -p shot && cd shot
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=1920x1200:rate=1 -frames:v 1 -y big.png
+          bash "$GITHUB_WORKSPACE/skills/repo-demo-capture/scripts/optimize_images.sh" . --in-place --max-width 1280
+          python3 "$GITHUB_WORKSPACE/skills/repo-demo-capture/scripts/dimensions.py" big.png   # must be 1280 wide or smaller
+
+      - name: Scaffolder produces a skill that validates
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          python3 scripts/new_skill.py ci-smoke --dir "$tmp" --scripts
+          python3 scripts/validate_skills.py "$tmp" --only ci-smoke

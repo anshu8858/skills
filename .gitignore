@@ -1,0 +1,90 @@
+# ---------------------------------------------------------------------------
+# Skills repo: the tracked product is plain text (SKILL.md, references, scripts,
+# templates). Everything ignored here is either a local install artifact, a
+# capture byproduct, or a dependency tree.
+# ---------------------------------------------------------------------------
+
+# --- OS -------------------------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Editors / IDEs -------------------------------------------------------
+.vscode/
+!.vscode/settings.json.example
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.history/
+
+# --- Local agent state ----------------------------------------------------
+# Skill *installs* live in these roots; a stray copy inside the repo confuses
+# scripts/validate_skills.py into validating the same skill twice.
+.copilot/
+.claude/
+.agents/
+.codex/
+.github/copilot-instructions.md
+.clinerules/
+.roo/
+
+# --- Node / packaging -----------------------------------------------------
+node_modules/
+.pnpm-store/
+.yarn/
+.npm/
+package-lock.json
+yarn.lock
+# `npm pack` / `npm publish --dry-run` output
+*.tgz
+*.tar.gz
+!assets/**/*.tar.gz
+dist/
+build/
+.npmrc
+.env
+.env.*
+!.env.example
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+site/
+
+# --- Capture byproducts ---------------------------------------------------
+# Media belongs in a skill's assets/ only when it documents the skill itself.
+# Anything produced by repo-demo-capture while testing on a target repo must
+# stay out.
+screenshots/
+tmp/
+.tmp/
+*.log
+DEBUG-failure.png
+video-*.webm
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# --- Validation / CI scratch ---------------------------------------------
+.launchkit/
+.audit-*.json
+skills-index.json
+!docs/skills-index.json

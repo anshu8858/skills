@@ -1,0 +1,24 @@
+# Normalise text to LF in the repository. `eol=lf` on checkout too: a .sh file
+# that gains a CR after its shebang dies with "bad interpreter" on the very
+# machine it was written on.
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.mjs  text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf
+
+# Media are compared by existence and size, never textually.
+*.gif  binary
+*.png  binary
+*.webp binary
+*.webm binary
+*.mp4  binary
+*.ico  binary
+
+*.svg  text eol=lf
+
+# Reviewers should not read these diffs.
+package-lock.json linguist-generated=true

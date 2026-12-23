@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or "how do I use this on my repo?"
+    url: https://github.com/anshu8858/skills/discussions/categories/q-a
+    about: Ask there. Issues stay reserved for things that are broken or missing.
+  - name: Report a vulnerability
+    url: https://github.com/anshu8858/skills/security/advisories/new
+    about: Private report. Scripts here run inside your repos — see SECURITY.md.
+  - name: Agent Skills spec questions
+    url: https://github.com/agentskills/agentskills
+    about: Anything about the spec itself belongs upstream, not here.

@@ -1,0 +1,72 @@
+name: Bug report
+description: Something errors, or behaves unlike the documentation.
+title: "[bug]: "
+labels: ["bug", "triage"]
+# assignees: ["maintainer-handle"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the details. A report with a reproduction usually gets
+        fixed; one without usually stalls.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Actual behaviour, then what you expected instead.
+      placeholder: |
+        Actual: the API returns 500 on POST /things when the name contains "/".
+        Expected: it creates the thing, escaping the name.
+    validations:
+      required: true
+      min_length: 30
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The shortest path you found. A demo-data repro beats a description.
+      placeholder: |
+        1. Start with `docker compose up`
+        2. POST /things with {"name": "a/b"}
+        3. Observe 500
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Full error and stack trace, not the toast message. Rendered as code.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of the version command, or the image tag you run.
+      placeholder: 1.8.0
+    validations:
+      required: true
+      pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+.*$"
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: How do you run it?
+      multiple: false
+      options:
+        - Docker Compose
+        - Kubernetes / Helm
+        - Bare metal (systemd)
+        - Managed platform
+        - Other / not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+        - label: I reproduced this on the latest release, not only an older version
+          required: true
+        - label: I redacted every secret, token and hostname from the text above
+          required: true

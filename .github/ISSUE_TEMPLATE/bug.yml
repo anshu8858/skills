@@ -1,0 +1,88 @@
+name: Bug report
+description: A script errors, or a checker flags something that is clearly fine.
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Two kinds of bug matter here: a script that does the wrong thing, and a
+        checker that cries wolf. The second is the more dangerous one — a report
+        people learn to ignore is worse than no checker.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which part?
+      multiple: false
+      options:
+        - repo-launch-kit / audit_repo.py
+        - repo-launch-kit / check_readme.py
+        - repo-launch-kit / install_templates.py
+        - repo-demo-capture / capture.mjs
+        - repo-demo-capture / make_gif.sh or optimize_images.sh
+        - repo-demo-capture / verify_media.py
+        - scripts/validate_skills.py or scripts/new_skill.py
+        - Documentation is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Actual behaviour, then what you expected. For a false positive, say why it is wrong.
+      placeholder: |
+        Actual: check_readme.py reports anchor-broken on "## 10. Version store (wave 2)".
+        Expected: it matches, because the heading exists three lines below.
+    validations:
+      required: true
+      min_length: 30
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Command and fixture
+      description: The exact command, plus the ~5 lines of markdown or media that trigger it. A two-line fixture becomes the regression test.
+      render: shell
+      placeholder: |
+        python3 skills/repo-launch-kit/scripts/check_readme.py --offline docs/files.md
+        # docs/files.md
+        [Version store](#10-version-store-wave-2)
+
+        ## 10. Version store (wave 2)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Full output
+      description: Use --json; it pastes without reformatting.
+      render: json
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: "`git rev-parse --short HEAD` in a clone of this repo."
+      placeholder: 1a2b3c4
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS plus the versions any script shells out to.
+      render: shell
+      placeholder: |
+        Ubuntu 24.04
+        python3 -V   -> Python 3.12.3
+        node -v      -> v22.12.0
+        ffmpeg -version | head -1 -> ffmpeg version 7.1
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+        - label: I reproduced this on the latest commit, not an older clone
+          required: true
+        - label: I redacted every secret, token and real hostname above
+          required: true

@@ -1,0 +1,69 @@
+{
+  "name": "@anshu8858/skills",
+  "version": "0.1.0",
+  "description": "Agent Skills that take a finished repository to a launchable one: capture a demo GIF from the real product, audit and repair the README hero, badges, community files and curated-list eligibility.",
+  "keywords": [
+    "agent-skills",
+    "awesome-selfhosted",
+    "claude-code",
+    "codex",
+    "copilot",
+    "cursor",
+    "demo-gif",
+    "ffmpeg",
+    "launch",
+    "open-source",
+    "playwright",
+    "readme",
+    "screenshots",
+    "skills"
+  ],
+  "license": "MIT",
+  "author": "Anshu Kushawaha",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anshu8858/skills.git"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/anshu8858"
+  },
+  "homepage": "https://github.com/anshu8858/skills#readme",
+  "bugs": "https://github.com/anshu8858/skills/issues",
+  "type": "module",
+  "bin": {
+    "anshu-skills": "bin/cli.mjs"
+  },
+  "files": [
+    "skills",
+    "install.sh",
+    "bin/cli.mjs",
+    "scripts",
+    "docs",
+    "SKILL_INDEX.yml",
+    "README.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "!**/__pycache__",
+    "!**/*.pyc"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "node bin/cli.mjs validate --strict",
+    "index": "node bin/cli.mjs index --write",
+    "index:check": "node bin/cli.mjs index",
+    "lint:docs": "python3 skills/repo-launch-kit/scripts/check_readme.py README.md docs/*.md CHANGELOG.md",
+    "audit:self": "python3 skills/repo-launch-kit/scripts/audit_repo.py . --offline",
+    "hero": "python3 docs/assets/make_hero.py",
+    "pack:dry": "npm pack --dry-run",
+    "prepublishOnly": "python3 scripts/validate_skills.py --strict && node bin/cli.mjs index && python3 skills/repo-launch-kit/scripts/check_readme.py README.md docs/*.md CHANGELOG.md"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,28 @@
+name: Configuration or usage question
+description: When Discussions is not available, or this may be a defect.
+title: "[q]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions are welcome. If Discussions is enabled on this repository,
+        please use it — answers there help the next person find them.
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do?
+      description: The goal, not only the step you are stuck on.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: Config, commands and the actual output.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment
+      placeholder: 1.8.0 on Docker Compose, Postgres 18
