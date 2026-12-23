@@ -121,6 +121,17 @@ python3 skills/repo-launch-kit/scripts/check_readme.py README.md docs/*.md
 node bin/cli.mjs index                                  # SKILL_INDEX.yml still matches skills/?
 ```
 
+If you changed `install.sh` or skill *discovery*, also validate an install target,
+not just this checkout — symlinks and copies behave differently from a repo:
+
+```bash
+target=$(mktemp -d)
+bash install.sh -a "$target"                      # default: symlinks
+python3 scripts/validate_skills.py "$target" --strict
+bash install.sh -a "$target" --copy --force       # standalone copies
+python3 scripts/validate_skills.py "$target" --strict
+```
+
 All three run in CI on every push and pull request; a failing one is a merge
 blocker, not advice. `node bin/cli.mjs index --write` regenerates
 `SKILL_INDEX.yml` from the frontmatter - never hand-edit that file.

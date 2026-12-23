@@ -85,7 +85,7 @@ AGENT_DIR=$(cd "$AGENT_DIR" && pwd)
 
 want() { [ -z "$SELECT" ] || [[ ",$SELECT," == *",$1,"* ]]; }
 
-installed=0; skipped=0
+installed=0; skipped=0; installed_names=""
 for dir in "$REPO_ROOT"/skills/*/; do
   name=$(basename "$dir")
   [ -f "$dir/SKILL.md" ] || continue
@@ -104,6 +104,7 @@ for dir in "$REPO_ROOT"/skills/*/; do
     echo "  + $name (copied) $dest"
   fi
   installed=$((installed + 1))
+  installed_names="${installed_names:+$installed_names,}$name"
 done
 
 if [ "$installed" -eq 0 ] && [ "$skipped" -eq 0 ]; then
@@ -113,8 +114,8 @@ if [ "$installed" -eq 0 ] && [ "$skipped" -eq 0 ]; then
 fi
 
 echo
-echo "installed $installed, skipped $skipped. Verify with:"
-echo "  python3 \"$REPO_ROOT/scripts/validate_skills.py\" --strict"
+echo "installed $installed, skipped $skipped. Verify the installed copy with:"
+echo "  python3 \"$REPO_ROOT/scripts/validate_skills.py\" \"$AGENT_DIR\" --strict --only $installed_names"
 echo
 echo "The agent must be restarted to pick a new skill up: VS Code reload window,"
 echo "or exit and relaunch the CLI. A symlink points at this clone, so moving or"

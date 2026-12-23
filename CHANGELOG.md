@@ -14,6 +14,25 @@ Nothing staged beyond the released set. A new skill lands as `Minor`, a breaking
 change to a script's interface as `Major`; `SKILL_INDEX.yml` carries this file's
 version for every skill, so it is rewritten by `npm run index` on each bump.
 
+## [0.1.2] - 2026-12-23
+
+### Fixed
+
+- `scripts/validate_skills.py` could not see an installed skill. Skill discovery
+  used `Path.rglob`, which does not descend into symlinked directories, while
+  `install.sh` and `npx skills add` symlink skills by default — so the command
+  `install.sh` itself printed failed with "no skill named X". Discovery now walks
+  with symlink following and a resolved-path guard against link loops.
+- `bin/cli.mjs list` / `add` had the same blind spot: `Dirent.isDirectory()` is
+  false for a symlink, so a symlinked skill directory was skipped.
+- `install.sh` printed a verification command that validated the *source* clone
+  rather than the install target. It now names the target directory and the
+  skills just installed.
+
+The dogfood that found these: install into a fresh directory, then validate what
+was installed. Building the installer and the validator in the same session hid
+the mismatch because neither one was ever pointed at the other's output.
+
 ## [0.1.1] - 2026-12-23
 
 ### Fixed
@@ -66,6 +85,7 @@ First release: two skills, their scripts, and the tooling that keeps them valid.
 - `docs/publishing.md` marks the two claims it could not verify (Cursor's own
   skill docs, Bun provenance support) instead of asserting them.
 
-[unreleased]: https://github.com/anshu8858/skills/compare/v0.1.1...HEAD
+[unreleased]: https://github.com/anshu8858/skills/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/anshu8858/skills/releases/tag/v0.1.2
 [0.1.1]: https://github.com/anshu8858/skills/releases/tag/v0.1.1
 [0.1.0]: https://github.com/anshu8858/skills/releases/tag/v0.1.0

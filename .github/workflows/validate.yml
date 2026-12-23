@@ -54,6 +54,31 @@ jobs:
           test -f "$dest/repo-launch-kit/SKILL.md"
           node bin/cli.mjs add repo-launch-kit --agent "$dest" && exit 1 || true   # re-add must exit non-zero
 
+      # Round trip: install, then validate what was installed (not the source).
+      # Building the installer and the validator side by side hides the case where
+      # the installer's own suggested command does not work, so CI runs it.
+      - name: Installed skills must validate from the install target
+        run: |
+          set -euo pipefail
+          for mode in "link" "copy"; do
+            target=$(mktemp -d)
+            # "link" is install.sh's default and takes no flag; "copy" is --copy.
+            if [ "$mode" = copy ]; then extra="--copy"; else extra=""; fi
+            bash install.sh -a "$target" $extra > /tmp/install.out 2>&1
+            grep -q "installed 2" /tmp/install.out
+            python3 scripts/validate_skills.py "$target" --strict
+            echo "ok: install.sh $mode -> validates in $target"
+          done
+          # -s must select, and --force must replace rather than refuse.
+          target=$(mktemp -d)
+          bash install.sh -a "$target" --copy -s repo-launch-kit >/dev/null
+          test -d "$target/repo-launch-kit" && test ! -e "$target/repo-demo-capture"
+          rc=0; bash install.sh -a "$target" --copy >/dev/null || rc=$?
+          [ "$rc" -eq 1 ] || { echo "expected exit 1 when skills already exist, got $rc"; exit 1; }
+          bash install.sh -a "$target" --copy --force >/dev/null
+          test -d "$target/repo-demo-capture"
+          echo "ok: -s selection, refusal exit 1, --force"
+
       # The skill ships a score, so this repository has to stand behind one.
       # 80 rather than 90 on purpose: a gate with no headroom gets deleted the
       # first time it fails for an unrelated reason.

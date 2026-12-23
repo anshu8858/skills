@@ -1,6 +1,6 @@
 {
   "name": "@anshu8858/skills",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Agent Skills that take a finished repository to a launchable one: capture a demo GIF from the real product, audit and repair the README hero, badges, community files and curated-list eligibility.",
   "keywords": [
     "agent-skills",

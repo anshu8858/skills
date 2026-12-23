@@ -33,6 +33,7 @@ MAX_DESC = 1024
 SOFT_WARN_DESC = 500
 MAX_SKILL_LINES = 500
 MAX_COMPAT = 500
+EXCLUDE_DIRS = {"node_modules", ".git", "dist", "build", "site-packages", "__pycache__"}
 
 
 class Issue:
@@ -135,14 +136,43 @@ def parse_simple_yaml(block: str) -> tuple[dict[str, str], list[str]]:
 
 
 def find_skills(root: Path) -> list[Path]:
-    """Skill directories are anywhere a SKILL.md lives, excluding node_modules."""
-    found = []
-    for md in sorted(root.rglob("SKILL.md")):
-        parts = set(md.parent.parts)
-        if {"node_modules", ".git", "dist", "build", "site-packages"} & parts:
-            continue
-        found.append(md)
-    return found
+    """Skill directories are anywhere a SKILL.md lives, excluding node_modules.
+
+    Uses os.walk(followlinks=True) rather than Path.rglob because the common
+    install shape is a *symlinked* skill directory (install.sh and
+    `npx skills add` both symlink by default), and rglob does not descend into
+    symlinked directories: validating an install target would report
+    "no skill named X" for skills that are plainly there.
+    """
+    found: list[Path] = []
+    seen: set[str] = set()
+
+    def walk(directory: Path) -> None:
+        real = directory.resolve()
+        key = str(real)
+        if key in seen:  # a symlink loop must not hang the validator
+            return
+        seen.add(key)
+        try:
+            entries = sorted(directory.iterdir(), key=lambda p: p.name)
+        except (PermissionError, OSError):
+            return
+        for entry in entries:
+            if entry.is_dir():
+                if entry.is_symlink():
+                    if entry.name not in EXCLUDE_DIRS:
+                        walk(entry)
+                    continue
+                if entry.name in EXCLUDE_DIRS:
+                    continue
+                walk(entry)
+            elif entry.is_file() and entry.name == "SKILL.md":
+                found.append(entry)
+
+    if (root / "SKILL.md").is_file():
+        found.append(root / "SKILL.md")
+    walk(root)
+    return sorted(set(found))
 
 
 def check(frontmatter: dict[str, str], body: str, skill_dir: Path, root: Path) -> list[Issue]:

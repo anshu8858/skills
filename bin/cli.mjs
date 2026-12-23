@@ -87,7 +87,13 @@ function findSkills(dir = SKILLS_DIR) {
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, "SKILL.md")))
+    // Dirent.isDirectory() is false for a symlink, and installers symlink skills
+    // by default; stat through it so an install target is listable too.
+    .filter(
+      (e) =>
+        (e.isDirectory() || e.isSymbolicLink()) &&
+        fs.existsSync(path.join(dir, e.name, "SKILL.md"))
+    )
     .map((e) => ({ name: e.name, dir: path.join(dir, e.name) }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
